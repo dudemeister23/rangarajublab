@@ -42,8 +42,12 @@ const Publications: React.FC = () => {
                 href={preprint.link}
                 target="_blank"
                 rel="noreferrer"
-                className="w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] bg-white p-8 rounded-3xl border-2 border-slate-200 hover:shadow-xl hover:scale-[1.02] transition-all duration-300 flex flex-col group text-left"
+                className="relative w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] bg-white p-8 rounded-3xl border-2 border-slate-200 scale-100 hover:scale-[1.02] hover:z-10 will-change-transform transition-transform duration-300 ease-out flex flex-col group text-left"
               >
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 rounded-3xl shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 ease-out"
+                />
                 {/* Top: Logo */}
                 <div className="flex items-center gap-3 mb-5">
                   <img src={preprint.coverImage} alt={`${preprint.title} preprint source`} className="preprint-source-logo h-10 w-auto object-contain mix-blend-multiply opacity-80 group-hover:opacity-100 transition-opacity" loading="lazy" />
@@ -61,7 +65,7 @@ const Publications: React.FC = () => {
                 {/* Bottom: Button */}
                 <div className="mt-4 pt-3 border-t border-slate-100">
                   <div
-                    className="inline-flex items-center px-4 py-2 bg-neuro-600 text-white text-xs font-bold rounded-full shadow-neuro-200 shadow-lg group-hover:bg-neuro-700 group-hover:shadow-xl transition-all duration-300 cursor-pointer"
+                    className="inline-flex items-center px-4 py-2 bg-neuro-600 text-white text-xs font-bold rounded-full shadow-neuro-200 shadow-lg group-hover:bg-neuro-700 transition-colors duration-300 cursor-pointer"
                   >
                     Read Article
                   </div>
@@ -89,7 +93,7 @@ const Publications: React.FC = () => {
               href={pub.link}
               target="_blank"
               rel="noreferrer"
-              className={`bg-white p-6 rounded-3xl shadow-sm border-2 border-slate-200 hover:scale-[1.02] transition-all duration-300 group flex flex-col h-full relative ${isLastOdd ? 'lg:col-span-2 lg:max-w-[calc(50%-1rem)] lg:mx-auto' : ''}`}
+              className={`bg-white p-6 rounded-3xl shadow-sm border-2 border-slate-200 scale-100 hover:scale-[1.02] hover:z-10 will-change-transform transition-transform duration-300 ease-out group flex flex-col h-full relative ${isLastOdd ? 'lg:col-span-2 lg:max-w-[calc(50%-1rem)] lg:mx-auto' : ''}`}
               itemScope
               itemType="https://schema.org/ScholarlyArticle"
             >
@@ -99,26 +103,31 @@ const Publications: React.FC = () => {
                 <div
                   className="w-full sm:w-48 flex-shrink-0 block mx-auto sm:mx-0"
                 >
-                  <div className="relative aspect-[3/4] bg-slate-50 rounded-2xl overflow-hidden border border-slate-200 shadow-sm group-hover:shadow-lg transition-all duration-500">
-                    {pub.coverImage ? (
-                      <img
-                        src={pub.coverImage}
-                        alt={`Journal cover for ${pub.title}`}
-                        className="w-full h-full object-cover"
-                        loading="lazy"
-                        itemProp="image"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center text-slate-200 bg-slate-50">
-                        <i className="fa-solid fa-book-open text-5xl"></i>
+                  <div className="relative rounded-2xl">
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 rounded-2xl shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 ease-out"
+                    />
+                    <div className="relative aspect-[3/4] bg-slate-50 rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
+                      {pub.coverImage ? (
+                        <img
+                          src={pub.coverImage}
+                          alt={`Journal cover for ${pub.title}`}
+                          className="w-full h-full object-cover"
+                          loading="lazy"
+                          itemProp="image"
+                        />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center text-slate-200 bg-slate-50">
+                          <i className="fa-solid fa-book-open text-5xl"></i>
+                        </div>
+                      )}
+                      <div className="absolute bottom-3 left-3">
+                        <span className="inline-block px-3 py-1 bg-neuro-600 text-white text-xs font-bold rounded-full shadow-lg">
+                          {pub.year}
+                        </span>
                       </div>
-                    )}
-                    <div className="absolute bottom-3 left-3">
-                      <span className="inline-block px-3 py-1 bg-neuro-600 text-white text-xs font-bold rounded-full shadow-lg">
-                        {pub.year}
-                      </span>
                     </div>
-
                   </div>
                 </div>
 

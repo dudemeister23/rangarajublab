@@ -54,7 +54,7 @@ const Alumni: React.FC = () => {
                                                     setSelectedAlumni(member);
                                                 }
                                             }}
-                                            className={`group w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] p-5 bg-white border border-slate-100 rounded-3xl hover:border-neuro-200 hover:shadow-[0_4px_20px_rgb(0,0,0,0.03)] transition-all duration-300 flex gap-5 ${isClickable ? 'cursor-pointer' : 'cursor-default'}`}
+                                            className={`group w-full lg:w-[calc(50%-12px)] min-[1400px]:w-[calc(33.333%-16px)] p-5 bg-white border border-slate-100 rounded-3xl hover:border-neuro-200 hover:shadow-[0_4px_20px_rgb(0,0,0,0.03)] transition-all duration-300 flex gap-5 ${isClickable ? 'cursor-pointer' : 'cursor-default'}`}
                                         >
                                             <div className="relative w-24 h-24 flex-shrink-0">
                                                 <div className="w-full h-full rounded-2xl bg-slate-50 flex items-center justify-center text-slate-400 group-hover:bg-neuro-50 group-hover:text-neuro-500 transition-colors overflow-hidden border border-slate-100 shadow-sm">
@@ -120,7 +120,7 @@ const Alumni: React.FC = () => {
                                             </div>
 
                                             <div className="flex flex-col justify-center flex-grow py-1 min-w-0">
-                                                <h5 className="text-xl font-bold text-slate-900 group-hover:text-neuro-700 transition-colors leading-tight mb-1.5 truncate">{member.name}</h5>
+                                                <h5 className="text-lg font-bold text-slate-900 group-hover:text-neuro-700 transition-colors leading-tight mb-1.5 break-words">{member.name}</h5>
                                                 <div className="space-y-1.5">
                                                     {member.labRole && (
                                                         <div className="flex items-center gap-2">
